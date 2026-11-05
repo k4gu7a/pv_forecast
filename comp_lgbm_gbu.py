@@ -50,3 +50,13 @@ plt.tight_layout()
 
 plt.savefig(OUTPUT_DIR / "comparison.png", dpi=300)
 plt.show()
+
+plt.scatter(df["pred_GRU"], df["actual_w"], color="blue", alpha=0.3, label="GRU")
+plt.scatter(df["pred_lgbm_w"], df["actual_w"], color="green", alpha=0.3, label="LGBM")
+plt.xlabel('actual')
+plt.ylabel('predictions')
+plt.title('Actual vs GRU vs LGBM')
+plt.plot([min(df["actual_w"]), max(df["actual_w"])], [min(df["actual_w"]), max(df["actual_w"])], color='red')  # 45度線
+plt.savefig(OUTPUT_DIR / "comp_lgbm_gru.png", dpi=300)
+plt.legend()
+plt.show()
