@@ -12,8 +12,8 @@ API_KEY = os.getenv("API_KEY")
 MY_SYSTEM_ID = os.getenv("MY_SYSTEM_ID")
 TARGET_SYSTEM_ID = os.getenv("TARGET_SYSTEM_ID")
 
-TARGET_DATE_FROM = "20260326"
-TARGET_DATE_TO = "20260729"
+TARGET_DATE_FROM = "20260324"
+TARGET_DATE_TO = "20261130"
 
 
 url = "https://pvoutput.org/service/r2/getstatus.jsp"

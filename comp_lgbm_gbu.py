@@ -8,6 +8,9 @@ GRU_CSV = Path("plots/gen_pred.csv")
 OUTPUT_DIR = Path("plots")
 OUTPUT_DIR.mkdir(exist_ok=True)
 
+MERGED_CSV_DIR = Path("results_lgbm_pseudo")
+MERGED_CSV_DIR.mkdir(exist_ok=True)
+
 lgbm = pd.read_csv(LGBM_CSV, usecols=["target_time", "actual_w", "pred_lgbm_w"], encoding="utf-8")
 gru = pd.read_csv(GRU_CSV, encoding="utf-8")
 
@@ -28,6 +31,8 @@ df["pred_GRU"] = df["pred_GRU"] / 2
 
 print(df.head())
 print(df.columns)
+
+df.to_csv(MERGED_CSV_DIR / "merged_predictions.csv")
 
 plt.figure(figsize=(16, 6))
 

@@ -1,58 +1,95 @@
 import urllib.request
-import calendar
+import urllib.error
 import os
 import time
+from datetime import datetime, timedelta
 
 start = time.perf_counter()
 
+# =========================
+# 設定
+# =========================
+
+START_DATE = "2026-03-24"
+END_DATE   = "2026-11-30"
+
+base_url = "http://database.rish.kyoto-u.ac.jp/arch/jmadata/data/gpv/original"
+base_path = os.path.join(os.getcwd(), "data", "msm-s_auto")
+
+# =========================
+# ダウンロード関数
+# =========================
+
 def download_file(url, dst_path):
+    # 既に存在するファイルはスキップ
+    if os.path.exists(dst_path) and os.path.getsize(dst_path) > 0:
+        print(f"Skip: {dst_path}")
+        return
+
     try:
-        with urllib.request.urlopen(url) as web_file:
+        with urllib.request.urlopen(url, timeout=60) as web_file:
             with open(dst_path, "wb") as local_file:
                 local_file.write(web_file.read())
 
-        # print(f"success: {dst_path}")
+        print(f"Success: {dst_path}")
 
     except urllib.error.HTTPError as e:
         print(f"Failed: {url}")
-        print(f"http error: {e.code}")
+        print(f"HTTP error: {e.code}")
 
     except urllib.error.URLError as e:
-        print(f"connection error: {url}")
+        print(f"Connection error: {url}")
         print(e.reason)
 
 
-def generate_filename(year, month ,day):
+def generate_filename(year, month, day):
     filerange = ("FH16-33", "FH34-39", "FH40-51")
+
     filenames = []
     for h_range in filerange:
-        filenames.append("Z__C_RJTD_{}{}{}120000_MSM_GPV_Rjp_Lsurf_{}_grib2.bin".format(year, month, day, h_range))
+        filenames.append(
+            f"Z__C_RJTD_{year}{month}{day}120000_MSM_GPV_Rjp_Lsurf_{h_range}_grib2.bin"
+        )
+
     return filenames
 
-base_url = "http://database.rish.kyoto-u.ac.jp/arch/jmadata/data/gpv/original"
-base_path = os.getcwd().replace("\\","/") + "/data/msm-s_auto"
 
-year = 2026
+# =========================
+# 日付範囲の処理
+# =========================
 
-for i in range(7, 8):
+start_date = datetime.strptime(START_DATE, "%Y-%m-%d")
+end_date = datetime.strptime(END_DATE, "%Y-%m-%d")
 
-    month = f"{i:02d}"
+if start_date > end_date:
+    raise ValueError("START_DATE は END_DATE 以前にしてください。")
 
-    for j in range(1, calendar.monthrange(year, i)[1] + 1):
+current_date = start_date
 
-        day = f"{j:02d}"
+while current_date <= end_date:
 
-        target_file = generate_filename(year, month, day)
-        target_folder = "{}/{}/{}".format(base_path, year, month)
+    year = current_date.strftime("%Y")
+    month = current_date.strftime("%m")
+    day = current_date.strftime("%d")
 
-        os.makedirs(target_folder, exist_ok=True)
+    target_files = generate_filename(year, month, day)
 
-        for f_name in target_file:
+    target_folder = os.path.join(base_path, year, month)
+    os.makedirs(target_folder, exist_ok=True)
 
-            target_url = "{}/{}/{}/{}/{}".format(base_url, year, month, day, f_name)
-            target_path = os.path.join(target_folder, f_name)
+    for f_name in target_files:
 
-            download_file(target_url, target_path)
+        target_url = f"{base_url}/{year}/{month}/{day}/{f_name}"
+        target_path = os.path.join(target_folder, f_name)
+
+        download_file(target_url, target_path)
+
+    current_date += timedelta(days=1)
+
+
+# =========================
+# 処理時間
+# =========================
 
 end = time.perf_counter()
-print('{:.2f}'.format((end-start)/60))
+print(f"Elapsed time: {(end - start) / 60:.2f} min")

@@ -8,7 +8,7 @@ import datetime as dt
 ds_msm = xr.open_dataset("data/msm-s_auto/all.nc", cache=False)
 
 df_pv = pd.read_csv(
-    "data/power_generation/pvoutput/112207/processed/112207_pro_20260326-20260729.csv",
+    "data/power_generation/pvoutput/112207/processed/112207_pro_20260324-20261130.csv",
     encoding="utf-8-sig",
     index_col="datetime",
     parse_dates=["datetime"],
@@ -18,7 +18,7 @@ df_pv.index = df_pv.index.tz_localize("Asia/Tokyo")
 ds_msm_sliced = ds_msm.assign_coords(time = ds_msm.time + pd.Timedelta(hours=9))
 
 ds_msm_sliced = ds_msm_sliced.sel(
-	time = slice(np.datetime64("2026-03-26 00:00:00"), np.datetime64("2026-07-30 00:00:00")),
+	time = slice(np.datetime64("2026-03-26 00:00:00"), np.datetime64("2026-11-29 00:00:00")),
 	latitude = 35.7999995,
 	longitude = 139.0625,
     )
@@ -242,17 +242,17 @@ y_t = pd.DataFrame(
     index=test_dates
 )
 
-GRU_RMSE_64 = np.sqrt(mean_squared_error(y_t, y_test_pred_GRU_64))
-GRU_MAE_64 = mean_absolute_error(y_t, y_test_pred_GRU_64)
-GRU_MAPE_64 = mean_absolute_percentage_error(y_t, y_test_pred_GRU_64)
+# GRU_RMSE_64 = np.sqrt(mean_squared_error(y_t, y_test_pred_GRU_64))
+# GRU_MAE_64 = mean_absolute_error(y_t, y_test_pred_GRU_64)
+# GRU_MAPE_64 = mean_absolute_percentage_error(y_t, y_test_pred_GRU_64)
 
-# 指標出力
-print('RMSE:')
-print(GRU_RMSE_64)
-print('MAE:')
-print(GRU_MAE_64) 
-print('MAPE:')
-print(GRU_MAPE_64) 
+# # 指標出力
+# print('RMSE:')
+# print(GRU_RMSE_64)
+# print('MAE:')
+# print(GRU_MAE_64) 
+# print('MAPE:')
+# print(GRU_MAPE_64) 
 
 #テストデータ(青)と予測(黄色)を描画
 plt.figure(figsize=(30,8))
@@ -293,7 +293,7 @@ plt.plot(y_t[-336:], c="b")
 plt.plot(y_test_pred_GRU_64[-336:], c="r")
 plt.show()
 
-pred_GRU.to_csv("gen_pred.csv")
+pred_GRU.to_csv("plots/gen_pred.csv")
 
 plt.scatter(y_test_pred_GRU_64, y_t)
 plt.xlabel('y_t')

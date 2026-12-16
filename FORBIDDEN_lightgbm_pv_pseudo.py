@@ -17,7 +17,7 @@ from sklearn.metrics import mean_squared_error, mean_absolute_error
 # ========= ファイル指定 =========
 WEATHER_CSV = Path('data/all.csv')   # 存在すれば優先: datetime + 気象列など
 WEATHER_NC = Path('data/msm-s_auto/all.nc')  # CSVが無ければこちらから読み込む
-PV_CSV = Path('data/power_generation/pvoutput/112207/processed/112207_pro_20260326-20260729.csv')
+PV_CSV = Path('data/power_generation/pvoutput/112207/processed/112207_pro_20260324-20261130.csv')
 OUTPUT_DIR = Path('results_lgbm_pseudo')
 OUTPUT_DIR.mkdir(exist_ok=True)
 TZ = 'Asia/Tokyo'

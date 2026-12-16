@@ -346,8 +346,8 @@ plt.show()
 
 # 後ろから2週間分(24*7*2)のデータだけ描画
 plt.figure(figsize=(30,8))
-plt.plot(y_t[-336:], c="b")
-plt.plot(y_test_pred_RNN_64[-336:], c="g")
-plt.plot(y_test_pred_GRU_64[-336:], c="y")
-plt.plot(y_test_pred_LSTM_64[-336:], c="r")
+plt.plot(y_t, c="b")
+plt.plot(y_test_pred_RNN_64, c="g")
+plt.plot(y_test_pred_GRU_64, c="y")
+plt.plot(y_test_pred_LSTM_64, c="r")
 plt.show()
